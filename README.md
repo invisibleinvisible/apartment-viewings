@@ -1,7 +1,6 @@
-# Name of Your System
+# Apartment Viewings
 
-_TODO: 3–5 sentences. What is the system? Who uses it? Which problem does it solve — how is this done today, and
-what goes wrong?_
+Apartment Viewings is a system designed to simplify the process of arranging apartment viewings between tenants and landlords. Tenants can browse available apartments and submit viewing requests. Landlords can manage their apartment listings, review requests, and confirm or reject them. The system also integrates with an external Calendar Service to help schedule viewing appointments and avoid scheduling conflicts.
 
 | | |
 |---|---|
