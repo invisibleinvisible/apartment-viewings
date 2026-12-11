@@ -1,16 +1,14 @@
 # AI log
 
-One short entry per lab — a few honest lines are enough.
-If you did not use AI in a lab, write one line instead: "Lab 2 — AI not used."
+One short entry per lab — a few honest lines are enough.  
+If you did not use AI in a lab, write one line instead: "Lab 2 — AI not used."  
 Never give an AI tool passwords, keys or other people's personal data.
 
-## Lab 1 — TODO: date
+## Lab 1 — Requirements
 
-| | |
-|---|---|
-| **Tool** | _TODO: e.g. Claude, ChatGPT, Gemini, Copilot_ |
-| **What I asked** | _TODO: which files you gave it, and the prompt or a summary of it. Your own version was committed first._ |
-| **What I accepted** | _TODO: which findings, and how you checked them — e.g. against the checklist of the lab, or by rendering the diagram again_ |
-| **What I rejected, and why** | _TODO: at least one thing — an answer of an AI is a suggestion, not a fact_ |
-
-<!-- Copy the block above for Lab 2, Lab 3, Lab 4 and Lab 5. -->
+| Field | Content |
+| :--- | :--- |
+| **Tool and model** | ChatGPT |
+| **What I asked** | Help define the domain "Apartment Viewings", structure the use case diagram in PlantUML, prepare the specification for UC2 Request Apartment Viewing, and check the requirements for consistency with the lab instructions. |
+| **What I accepted** | The two human actors (`Tenant`, `Landlord`), the external system (`Calendar Service`), the main use case (`Request Apartment Viewing`), the use case diagram structure, the five-step main success scenario, two extensions, and the two business rules for duplicate viewing requests and landlord confirmation. |
+| **What I rejected and why** | Rejected numbering the duplicate-request extension as 4a. The duplicate check is performed at step 3 of the main scenario, so the extension must be numbered 3a to match the step where the condition occurs. |
