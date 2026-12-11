@@ -4,11 +4,11 @@ Apartment Viewings is a system designed to simplify the process of arranging apa
 
 | | |
 |---|---|
-| **Author** | _TODO: Surname Name, group_ |
-| **Roles** | _TODO: at least two human roles_ |
-| **Main use case** | _TODO: the use case that you specify in Lab 1 and build in Lab 5_ |
-| **Entity with a life cycle** | _TODO: its name and its states, e.g. Booking: Requested → Confirmed, Cancelled or Completed_ |
-| **External system** | _TODO: its name (in the code of Lab 5 it may be simulated)_ |
+| **Author** | Бойченко Денис, ІПЗ-31 |
+| **Roles** | Tenant, Landlord |
+| **Main use case** | Request Apartment Viewing |
+| **Entity with a life cycle** | Viewing Request: Requested → Confirmed, Rejected, Cancelled or Completed |
+| **External system** | Calendar Service |
 
 ## Labs
 
@@ -29,7 +29,7 @@ you find another one (a guard or a time event of your state machine in Lab 3 is 
 
 | # | Rule |
 |---|---|
-| BR-1 | _TODO: e.g. A student has at most one active application — one that is Submitted or Accepted._ |
-| BR-2 | _TODO_ |
+| BR-1 | A tenant cannot have more than one active Viewing Request for the same apartment and time slot. An active Viewing Request has the status Requested or Confirmed. |
+| BR-2 | A Viewing Request must be confirmed by the Landlord before a viewing appointment can be scheduled. |
 
 <!-- Everything marked TODO is yours to replace. When a lab is finished, no TODO is left on its page. -->
