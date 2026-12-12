@@ -1,7 +1,6 @@
 # Lab 4 — Architecture
 
-The model is one text file: [workspace.dsl](workspace.dsl) (Structurizr DSL). Both pictures below are **views of that
-one model**, exported from it.
+The model is one text file: [workspace.dsl](workspace.dsl) (Structurizr DSL). Both pictures below are **views of that one model**, exported from it.
 
 ## System context view
 
@@ -13,22 +12,20 @@ one model**, exported from it.
 
 | Container | Technology | What it is responsible for |
 |---|---|---|
-| **Web App** | _TODO_ | _TODO_ |
-| **API** | _TODO_ | _TODO_ |
-| **Database** | _TODO_ | _TODO_ |
+| **Web App** | HTML, JavaScript | Provides the user interface for tenants and landlords to search for apartments, submit viewing requests, manage listings, and review requests. |
+| **API** | Python | Implements business rules, validates viewing requests, checks apartment availability and duplicate active requests, and manages request statuses. |
+| **Database** | SQLite | Stores tenants, landlords, apartments, viewing requests, and viewing appointments. |
 
-## ADR-001 — TODO: the decision, as one short sentence
+## ADR-001 — Keep business rules in a single API
 
 **Status:** accepted
 
-**Context.** _TODO: the situation that makes a decision necessary, and what makes it hard. Refer to your models:
-a use case step, an extension, a business rule._
+**Context.** The system must enforce business rules when tenants submit viewing requests. For example, BR-1 prevents a tenant from having more than one active request for the same apartment and time slot. UC2 also requires checking apartment availability and handling duplicate requests before creating a new request. These rules must be enforced consistently regardless of how the user interacts with the system.
 
-**Decision.** _TODO: what you decided, in the active voice: "The API …"._
+**Decision.** The API handles all business rules and validation. The Web App is responsible for the user interface, while the Database stores application data.
 
 **Consequences.**
+- ✓ Business rules are centralized, making validation consistent and easier to maintain. The Web App does not need to duplicate business logic.
+- ✗ The API becomes responsible for more functionality. Changes to business rules require updating and testing the API.
 
-- ✓ _TODO: what becomes easier or safer_
-- ✗ _TODO: what becomes harder — every real decision has a price_
-
-**Alternatives that were rejected.** _TODO (optional): what else you considered, and why not._
+**Alternatives that were rejected.** Implementing business rules in the Web App was rejected because validation could be bypassed by other clients. Splitting the rules across multiple services was rejected because it would add unnecessary communication and deployment complexity for this system.

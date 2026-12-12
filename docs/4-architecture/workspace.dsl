@@ -1,30 +1,31 @@
-workspace "Name of Your System" "One sentence: what the system is for." {
+
+workspace "Apartment Viewings" "A system that allows tenants to request apartment viewings and landlords to manage viewing requests." {
 
     model {
-        roleOne = person "Role One" "What this person wants from the system"
-        roleTwo = person "Role Two" "What this person wants from the system"
+        tenant = person "Tenant" "Searches for apartments and requests or cancels apartment viewings."
+        landlord = person "Landlord" "Manages apartment listings and reviews viewing requests."
 
-        yourSystem = softwareSystem "Name of Your System" "What the system does, in one sentence" {
-            webApp = container "Web App" "What the users see and do here" "HTML, JavaScript" "Browser"
-            api = container "API" "The business rules of the system" "Python"
-            database = container "Database" "What the system remembers" "SQLite" "Database"
+        apartmentViewings = softwareSystem "Apartment Viewings" "Allows tenants to request apartment viewings and landlords to manage those requests." {
+            webApp = container "Web App" "The interface where tenants and landlords interact with the system." "HTML, JavaScript" "Browser"
+            api = container "API" "Handles business rules, validates viewing requests, and manages their lifecycle." "Python"
+            database = container "Database" "Stores tenants, landlords, apartments, viewing requests, and viewing appointments." "SQLite" "Database"
         }
 
-        externalSystem = softwareSystem "External System" "What it does for your system" "External"
+        calendarService = softwareSystem "Calendar Service" "An external service used to schedule and cancel viewing appointments." "External"
 
-        roleOne -> webApp "Does something with"
-        roleTwo -> webApp "Does something else with"
-        webApp -> api "Calls" "JSON/HTTP"
-        api -> database "Reads and writes" "SQL"
-        api -> externalSystem "Sends something through" "HTTPS"
+        tenant -> webApp "Searches for apartments and submits viewing requests"
+        landlord -> webApp "Manages listings and reviews viewing requests"
+        webApp -> api "Sends requests and receives responses" "JSON/HTTP"
+        api -> database "Reads and writes application data" "SQL"
+        api -> calendarService "Schedules and cancels viewing appointments" "HTTPS"
     }
 
     views {
-        systemContext yourSystem "context" {
+        systemContext apartmentViewings "context" {
             include *
             autolayout tb
         }
-        container yourSystem "containers" {
+        container apartmentViewings "containers" {
             include *
             autolayout tb
         }
