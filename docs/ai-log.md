@@ -30,3 +30,12 @@ Never give an AI tool passwords, keys or other people's personal data.
 | **What I asked** | Help create and review the sequence diagram for UC2 Request Apartment Viewing, model the ViewingRequest lifecycle with a state machine and state-event table, check consistency between the diagrams, and identify potentially dangerous event combinations. |
 | **What I accepted** | The sequence diagram and its mapping to the use case steps, the lifecycle transitions, the state-event table, and two findings: cancelling a confirmed request must also cancel its viewing appointment, and completing a cancelled request must be rejected. I also accepted the additional test case for the rejected completion event. |
 | **What I rejected and why** | No specific AI suggestions were rejected. I reviewed the proposed changes and decided that the `landlordMarksViewingCompleted` event should represent the Landlord's action. I also checked the final diagrams and table against the laboratory requirements. |
+
+## Lab 4 — Architecture
+
+| Field | Content |
+| :--- | :--- |
+| **Tool and model** | ChatGPT |
+| **What I asked** | Help adapting the Structurizr DSL starter template to the Apartment Viewings system, preparing the C4 context and container views, completing the container descriptions and ADR, and checking consistency with the previous labs. |
+| **What I accepted** | The Tenant and Landlord actors, the Web App, API and Database containers, and the Calendar Service external system. I used the suggested relationship descriptions, technologies, container responsibilities, and ADR-001 about keeping business rules in the API. |
+| **What I rejected and why** | No mandatory changes were needed after the architecture review. I kept the model focused on the requirements of Lab 4. |
