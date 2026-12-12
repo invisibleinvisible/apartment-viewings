@@ -17,8 +17,7 @@ Never give an AI tool passwords, keys or other people's personal data.
 
 | Field | Content |
 | :--- | :--- |
-| **Tool and model** | ChatGPT |
-| **What I used AI for** | I used AI to help identify domain classes, define their attributes and relationships, create the class diagram and derive the ERD for the Apartment Viewings system. |
-| **What I accepted** | I used the proposed domain classes: Tenant, Landlord, Apartment, ViewingRequest, and ViewingAppointment. I also used the ViewingRequestStatus enumeration, relationship multiplicities, foreign key mapping, and the mapping table between the class diagram and ERD. |
-| **What I checked** | I checked the Mermaid diagrams in VS Code Preview and reviewed the relationships, primary keys, foreign keys, and unique constraint. I also added tests for possible, impossible, and not-expressible situations in the class diagram. |
-| **Business rule** | AI helped describe BR-1: a Tenant cannot have more than one active Viewing Request for the same Apartment and time slot. I specified that this rule would be enforced in application code. |
+| **Tool and model** | ChatGPT (GPT-6) |
+| **What I asked** | Help identify the domain classes and their attributes for the Apartment Viewings system, create the class diagram and ERD, define relationship multiplicities, prepare the mapping table, and check the diagrams against the Lab 2 requirements. |
+| **What I accepted** | The five domain classes (`Tenant`, `Landlord`, `Apartment`, `ViewingRequest`, `ViewingAppointment`), the `ViewingRequestStatus` enumeration with five lifecycle states, the four associations and their multiplicities, the ERD tables and foreign keys, and the mapping between the class diagram and ERD. I also accepted the three diagram test cases and the explanation of BR-1 enforcement in application code. |
+| **What I rejected and why** | No specific AI suggestions were rejected. I reviewed the proposed model, checked the Mermaid diagrams in VS Code Preview, and verified the relationships and constraints against the laboratory requirements. |
