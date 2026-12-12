@@ -21,3 +21,12 @@ Never give an AI tool passwords, keys or other people's personal data.
 | **What I asked** | Help identify the domain classes and their attributes for the Apartment Viewings system, create the class diagram and ERD, define relationship multiplicities, prepare the mapping table, and check the diagrams against the Lab 2 requirements. |
 | **What I accepted** | The five domain classes (`Tenant`, `Landlord`, `Apartment`, `ViewingRequest`, `ViewingAppointment`), the `ViewingRequestStatus` enumeration with five lifecycle states, the four associations and their multiplicities, the ERD tables and foreign keys, and the mapping between the class diagram and ERD. I also accepted the three diagram test cases and the explanation of BR-1 enforcement in application code. |
 | **What I rejected and why** | No specific AI suggestions were rejected. I reviewed the proposed model, checked the Mermaid diagrams in VS Code Preview, and verified the relationships and constraints against the laboratory requirements. |
+
+## Lab 3 — Behavior
+
+| Field | Content |
+| :--- | :--- |
+| **Tool and model** | ChatGPT |
+| **What I asked** | Help create and review the sequence diagram for UC2 Request Apartment Viewing, model the ViewingRequest lifecycle with a state machine and state-event table, check consistency between the diagrams, and identify potentially dangerous event combinations. |
+| **What I accepted** | The sequence diagram and its mapping to the use case steps, the lifecycle transitions, the state-event table, and two findings: cancelling a confirmed request must also cancel its viewing appointment, and completing a cancelled request must be rejected. I also accepted the additional test case for the rejected completion event. |
+| **What I rejected and why** | No specific AI suggestions were rejected. I reviewed the proposed changes and decided that the `landlordMarksViewingCompleted` event should represent the Landlord's action. I also checked the final diagrams and table against the laboratory requirements. |
