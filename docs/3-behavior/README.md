@@ -18,7 +18,7 @@ sequenceDiagram
         API-->>Web: 409 Conflict, apartment unavailable
         Web-->>Tenant: Shows unavailability message
     else Apartment is available
-        API->>DB: Find active request for tenant, apartment and time slot
+        API->>DB: Find request with status Requested or Confirmed for the same tenant, apartment and time slot
         DB-->>API: Matching request or no result
 
         alt Duplicate active request exists
