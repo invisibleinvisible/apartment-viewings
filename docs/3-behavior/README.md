@@ -39,7 +39,7 @@ How it follows the use case:
 |---|---|
 | Step 1 — Tenant selects an apartment and preferred date/time | `Tenant->>Web: Selects apartment and preferred date/time` |
 | Step 2 — System checks apartment availability | `API->>DB: Check apartment viewing availability` and the database reply |
-| Step 3 — System checks for an existing active request | `API->>DB: Find active request...` and the database reply |
+| Step 3 — System checks for an existing active request | `API->>DB: Find request with status Requested or Confirmed for the same tenant, apartment and time slot` and the database reply |
 | Step 4 — System creates a new Viewing Request with Requested status | `API->>DB: Insert ViewingRequest with status Requested` |
 | Step 5 — System displays confirmation | `API-->>Web: 201 Created` and `Web-->>Tenant: Shows confirmation` |
 | Extension 2a — Apartment is unavailable | First branch of `alt`: returns `409 Conflict` and informs the Tenant |
@@ -58,7 +58,7 @@ stateDiagram-v2
     Requested --> Cancelled : tenantCancels
 
     Confirmed --> Cancelled : tenantCancels / cancelViewingAppointment
-    Confirmed --> Completed : viewingCompleted
+    Confirmed --> Completed : landlordMarksViewingCompleted
 
     Rejected --> [*]
     Cancelled --> [*]
@@ -71,12 +71,12 @@ The states are the values of the enumeration in the [class diagram](../2-structu
 
 Every state meets every event. A cell says what happens: **→ State** (a transition), **reject** (the user gets an error, nothing changes), **ignore** (nothing changes, no error) or **n/a** (the event cannot occur in this state). No cell stays empty.
 
-| State \ Event | landlordConfirms | landlordRejects | tenantCancels | viewingCompleted |
+| State \ Event | landlordConfirms | landlordRejects | tenantCancels | landlordMarksViewingCompleted |
 |---|---|---|---|---|
 | **Requested** | → Confirmed, if the viewing slot is available; else reject | → Rejected | → Cancelled | n/a |
 | **Confirmed** | ignore (already confirmed) | reject (cannot reject a confirmed request) | → Cancelled, cancel the viewing appointment | → Completed |
 | **Rejected** | reject (cannot confirm a rejected request) | ignore (already rejected) | n/a | n/a |
-| **Cancelled** | reject (request was already cancelled) | reject (request was already cancelled) | ignore (already cancelled) | n/a |
+| **Cancelled** | reject (request was already cancelled) | reject (request was already cancelled) | ignore (already cancelled) | reject (request was cancelled; viewing cannot be completed) |
 | **Completed** | reject (request is already completed) | reject (request is already completed) | reject (request is already completed) | ignore (already completed) |
 
 ## Findings
@@ -84,10 +84,12 @@ Every state meets every event. A cell says what happens: **→ State** (a transi
 | # | Cell | What the table showed | Decision |
 |---|---|---|---|
 | **F1** | Confirmed × tenantCancels | Cancelling a confirmed request must also cancel its scheduled viewing appointment. Changing only the request status would leave an active calendar appointment. | Added the `/ cancelViewingAppointment` effect to the `Confirmed → Cancelled` transition in the state machine. |
+| **F2** | Cancelled × landlordMarksViewingCompleted | A Landlord may try to complete a viewing after its request has been cancelled, for example from an outdated page. | Reject the event and check the current request status before changing it. |
 
 ## Tests that follow from the model
 
 | Test | Events | Expected | Covers |
 |---|---|---|---|
-| TC1 | submitRequest, landlordConfirms, viewingCompleted | Requested → Confirmed → Completed | The main lifecycle path |
+| TC1 | submitRequest, landlordConfirms, landlordMarksViewingCompleted | Requested → Confirmed → Completed | The main lifecycle path |
 | TC2 | submitRequest, landlordRejects, landlordConfirms | The request remains Rejected; the late confirmation is rejected | A reject cell: Rejected × landlordConfirms |
+| TC3 | submitRequest, landlordConfirms, tenantCancels, landlordMarksViewingCompleted | The request remains Cancelled; the completion event is rejected | A reject cell: Cancelled × landlordMarksViewingCompleted |
